@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#BBDEFB">
+
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bienvenido"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"
+        android:textColor="#0D47A1" />
+
+    <ImageView
+        android:id="@+id/ivAvatar"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/avatar"
+        android:contentDescription="Avatar"
+        android:layout_marginBottom="32dp" />
+
+
+    <ImageButton
+        android:id="@+id/btnCall"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginBottom="12dp"
+        android:src="@drawable/ic_call"
+        android:background="@drawable/button_background_square"
+        android:contentDescription="Llamada" />
+
+    <ImageButton
+        android:id="@+id/btnUrl"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginBottom="12dp"
+        android:src="@drawable/ic_web"
+        android:background="@drawable/button_background_square"
+        android:contentDescription="Abrir URL" />
+
+    <ImageButton
+        android:id="@+id/btnStopwatch"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginBottom="12dp"
+        android:src="@drawable/ic_stopwatch"
+        android:background="@drawable/button_background_square"
+        android:contentDescription="Cronómetro" />
+
+    <ImageButton
+        android:id="@+id/btnEmail"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/ic_email"
+        android:background="@drawable/button_background_square"
+        android:contentDescription="Email" />
+
+    <Button
+        android:id="@+id/btnConfig"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configuración"
+        android:textSize="14sp"
+        android:backgroundTint="#607D8B"/>
+</LinearLayout>

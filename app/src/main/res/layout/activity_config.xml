@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#E3F2FD">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configuración"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"
+        android:textColor="#0D47A1"/>
+
+    <EditText
+        android:id="@+id/etUserName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tu nombre"
+        android:padding="12dp"
+        android:background="@android:color/white"
+        android:layout_marginBottom="16dp"
+        android:textColor="#0D2540"/>
+
+    <EditText
+        android:id="@+id/etDefaultPhoneNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Número de teléfono por defecto"
+        android:inputType="phone"
+        android:padding="12dp"
+        android:background="@android:color/white"
+        android:layout_marginBottom="16dp"
+        android:textColor="#0D2540"/>
+
+    <Switch
+        android:id="@+id/switchNotifications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Activar notificaciones"
+        android:layout_marginBottom="24dp"
+        android:textColor="#263238"/>
+
+    <Button
+        android:id="@+id/btnSaveConfig"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Guardar"
+        android:paddingHorizontal="32dp"
+        android:backgroundTint="#1976D2"
+        android:layout_marginBottom="12dp"
+        android:textColor="#FFFFFF"/>
+
+    <Button
+        android:id="@+id/btnBackConfig"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Volver"
+        android:backgroundTint="#757575"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+</LinearLayout>
