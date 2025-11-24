@@ -25,6 +25,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Tema1app">
         <activity
+            android:name=".ConfiguracionActivity"
+            android:exported="false" />
+        <activity
             android:name=".ConfigActivity"
             android:exported="false" />
         <activity

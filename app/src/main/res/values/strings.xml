@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">tema1app</string>
+    <string-array name="tiempos_spinner">
+        <item>1 seg</item>
+        <item>2 seg</item>
+        <item>3 seg</item>
+    </string-array>
 </resources>
