@@ -1,73 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="#BBDEFB">
+    android:background="#F0F4F8"
+    tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/tvWelcome"
+    <ProgressBar
+        android:id="@+id/loading"
+        style="?android:attr/progressBarStyleLarge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Bienvenido"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp"
-        android:textColor="#0D47A1" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <ImageView
-        android:id="@+id/ivAvatar"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/avatar"
-        android:contentDescription="Avatar"
-        android:layout_marginBottom="32dp" />
-
-
-    <ImageButton
-        android:id="@+id/btnCall"
+    <TableLayout
+        android:id="@+id/menu"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginBottom="12dp"
-        android:src="@drawable/ic_call"
-        android:background="@drawable/button_background_square"
-        android:contentDescription="Llamada" />
-
-    <ImageButton
-        android:id="@+id/btnUrl"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginBottom="12dp"
-        android:src="@drawable/ic_web"
-        android:background="@drawable/button_background_square"
-        android:contentDescription="Abrir URL" />
-
-    <ImageButton
-        android:id="@+id/btnStopwatch"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginBottom="12dp"
-        android:src="@drawable/ic_stopwatch"
-        android:background="@drawable/button_background_square"
-        android:contentDescription="Cronómetro" />
-
-    <ImageButton
-        android:id="@+id/btnEmail"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginBottom="24dp"
-        android:src="@drawable/ic_email"
-        android:background="@drawable/button_background_square"
-        android:contentDescription="Email" />
-
-    <Button
-        android:id="@+id/btnConfig"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Configuración"
-        android:textSize="14sp"
-        android:backgroundTint="#607D8B"/>
-</LinearLayout>
+        android:layout_margin="16dp"
+        android:stretchColumns="*"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageButton
+                    android:id="@+id/btnLlamada"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Llamada"
+                    android:scaleType="fitCenter"
+                    android:src="@android:drawable/ic_menu_call"
+                    app:tint="#1E88E5" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Llamada"
+                    android:textColor="#263238" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageButton
+                    android:id="@+id/btnNavegador"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Navegador"
+                    android:scaleType="fitCenter"
+                    android:src="@android:drawable/ic_menu_compass"
+                    app:tint="#43A047" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Navegador"
+                    android:textColor="#263238" />
+            </LinearLayout>
+
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageButton
+                    android:id="@+id/btnCartas"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Cartas"
+                    android:scaleType="fitCenter"
+                    android:src="@android:drawable/ic_menu_gallery"
+                    app:tint="#D81B60" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Cartas"
+                    android:textColor="#263238" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageButton
+                    android:id="@+id/btnChistes"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Chistes"
+                    android:scaleType="fitCenter"
+                    android:src="@android:drawable/ic_menu_send"
+                    app:tint="#FBC02D" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Chistes"
+                    android:textColor="#263238" />
+            </LinearLayout>
+
+        </TableRow>
+
+    </TableLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
