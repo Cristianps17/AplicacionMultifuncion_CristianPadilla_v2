@@ -4,9 +4,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.GridLayout
 import android.widget.ImageButton
 import android.widget.ProgressBar
-import android.widget.TableLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -15,49 +16,52 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val loading = findViewById<ProgressBar>(R.id.loading)
-        val menu = findViewById<TableLayout>(R.id.menu)
+        val nombreUsuario = intent.getStringExtra("NOMBRE_USUARIO") ?: "Usuario"
+        val tiempoCarga = intent.getIntExtra("TIEMPO_CARGA", 2)
 
-        val nombre = intent.getStringExtra("NOMBRE_USUARIO") ?: ""
-        val tiempo = intent.getIntExtra("TIEMPO_SELECCIONADO", 2)
+        val tvBienvenida: TextView = findViewById(R.id.tvBienvenida)
+        val progressBar: ProgressBar = findViewById(R.id.progressBar)
+        val menuContainer: GridLayout = findViewById(R.id.menuContainer)
 
-        loading.visibility = View.VISIBLE
-        menu.visibility = View.GONE
+        tvBienvenida.text = "Bienvenido, $nombreUsuario"
 
-        Thread(Runnable {
+        // Simulación de carga
+        progressBar.visibility = View.VISIBLE
+        menuContainer.visibility = View.GONE
+
+        Thread {
             try {
-                Thread.sleep(tiempo * 1000L)
+                Thread.sleep(tiempoCarga * 1000L)
             } catch (e: InterruptedException) {
                 e.printStackTrace()
             }
             runOnUiThread {
-                loading.visibility = View.GONE
-                menu.visibility = View.VISIBLE
+                progressBar.visibility = View.GONE
+                menuContainer.visibility = View.VISIBLE
             }
-        }).start()
+        }.start()
 
-        val btnLlamada: ImageButton = findViewById(R.id.btnLlamada)
-        btnLlamada.setOnClickListener {
-            val intent = Intent(Intent.ACTION_DIAL)
-            startActivity(intent)
+        // Configuración de botones
+        findViewById<ImageButton>(R.id.btnLlamada).setOnClickListener { 
+            startActivity(Intent(Intent.ACTION_DIAL)) 
         }
-
-        val btnNavegador: ImageButton = findViewById(R.id.btnNavegador)
-        btnNavegador.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))
-            startActivity(intent)
+        findViewById<ImageButton>(R.id.btnNavegador).setOnClickListener { 
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://www.google.com"))) 
         }
-
-        val btnCartas: ImageButton = findViewById(R.id.btnCartas)
-        btnCartas.setOnClickListener {
-            val intent = Intent(this, CartasActivity::class.java)
-            startActivity(intent)
+        findViewById<ImageButton>(R.id.btnEmail).setOnClickListener { 
+            startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))) 
         }
-
-        val btnChistes: ImageButton = findViewById(R.id.btnChistes)
-        btnChistes.setOnClickListener {
-            val intent = Intent(this, ChistesActivity::class.java)
-            startActivity(intent)
+        findViewById<ImageButton>(R.id.btnCronometro).setOnClickListener { 
+            startActivity(Intent(this, CronometroActivity::class.java)) 
+        }
+        findViewById<ImageButton>(R.id.btnDados).setOnClickListener { 
+            startActivity(Intent(this, DadosActivity::class.java)) 
+        }
+        findViewById<ImageButton>(R.id.btnChistes).setOnClickListener { 
+            startActivity(Intent(this, ChistesActivity::class.java)) 
+        }
+        findViewById<ImageButton>(R.id.btnConfiguracion).setOnClickListener { 
+            finish() // Vuelve a la pantalla anterior
         }
     }
 }

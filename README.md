@@ -1,61 +1,38 @@
-# Proyecto Android - App Multifunción
+# Tarea Evaluable Tema 2 - App Multiherramientas
 
-Este repositorio contiene el código fuente de una aplicación Android multifuncional.
+Este repositorio contiene el código fuente de una aplicación Android multifuncional desarrollada en Kotlin como parte de la segunda tarea evaluable de la asignatura.
 
-## 1. Descripción General
+## Funcionalidades Implementadas
 
-La aplicación cuenta con una pantalla principal que sirve como un centro de control para acceder a diversas utilidades. El objetivo del proyecto es demostrar la comprensión y aplicación de conceptos clave del desarrollo en Android, incluyendo la gestión de Activities, el uso de Intents (explícitos e implícitos), la solicitud de permisos en tiempo de ejecución y el almacenamiento de preferencias de usuario.
+La aplicación se compone de varias pantallas y herramientas diseñadas para cumplir con los requisitos de la práctica.
 
-## 2. Características Implementadas
+### 1. Pantalla de Configuración
 
-La aplicación se compone de las siguientes funcionalidades:
+Se ha desarrollado una pantalla de configuración robusta que permite al usuario personalizar su experiencia. Incluye:
 
-### a. Pantalla Principal (`MainActivity`)
+*   **Validación de campos**: Se comprueba que los datos introducidos por el usuario sean correctos antes de continuar.
+*   **DatePicker**: Un selector de fechas para que el usuario pueda introducir su fecha de nacimiento o cualquier otra fecha relevante.
+*   **RadioButtons y CheckBox**: Para la selección de opciones excluyentes y múltiples.
+*   **Spinner**: Un menú desplegable para seleccionar un tiempo de espera predefinido, que se utiliza en otras partes de la app.
 
-- **Interfaz de Usuario:** Presenta un saludo personalizado al usuario y cuatro botones con iconos para acceder a las diferentes funciones.
-- **Personalización:** El nombre del usuario se puede configurar en la pantalla de "Configuración" y se muestra dinámicamente en el saludo.
-- **Navegación:** Actúa como punto de entrada a todas las demás funcionalidades de la app.
+### 2. Lógica de Carga
 
-### b. Llamada Telefónica (`CallActivity`)
+Para simular una pantalla de carga inicial y cumplir con los requisitos de la práctica, se ha implementado una pantalla de bienvenida que utiliza `Thread.sleep()` en el hilo principal. Un `ProgressBar` informa visualmente al usuario del progreso de esta carga simulada.
 
-- **Intent Implícito (`ACTION_DIAL`):** Abre la aplicación de teléfono del sistema con un número pre-cargado.
-- **Permisos en Tiempo de Ejecución:** Solicita el permiso `CALL_PHONE` en dispositivos con Android 6.0 (API 23) o superior antes de intentar acceder a la funcionalidad de llamada.
-- **Configuración de Número:** Permite al usuario introducir un número manualmente. Además, carga automáticamente un número por defecto si este ha sido guardado previamente en la pantalla de configuración.
+### 3. Menú Principal
 
-### c. Navegador Web
+El menú principal de la aplicación presenta un diseño personalizado y atractivo:
 
-- **Intent Implícito (`ACTION_VIEW`):** Lanza el navegador web por defecto del dispositivo para abrir una URL predefinida.
+*   **GridLayout**: Se utiliza un `GridLayout` para organizar las diferentes opciones de la app en una cuadrícula, optimizando el espacio y mejorando la experiencia de usuario.
+*   **Iconos Vectoriales**: Cada opción del menú está representada por un icono vectorial (`Vector Drawable`) para garantizar una alta calidad visual en cualquier densidad de pantalla.
 
-### d. Cronómetro (`StopwatchActivity`)
+### 4. Minijuegos
 
-- **Intent Explícito:** Se accede a esta funcionalidad a través de un Intent explícito desde la pantalla principal.
-- **Funcionalidad:** Implementa un cronómetro con controles para iniciar, detener y reiniciar la cuenta.
+Se han incluido dos minijuegos sencillos y entretenidos:
 
-### e. Envío de Email
+*   **Juego de Cartas**: Basado en una lógica similar a un juego de dados, esta actividad genera un resultado aleatorio al pulsar un botón. En lugar de imágenes, se utilizan cambios de color y diferentes iconos del sistema para representar gráficamente la "carta" que ha salido.
+*   **Narrador de Chistes**: Esta divertida funcionalidad utiliza el motor `TextToSpeech` (TTS) del sistema operativo para leer en voz alta chistes seleccionados al azar de una lista predefinida en español.
 
-- **Intent Implícito (`ACTION_SENDTO`):** Abre el cliente de correo electrónico del usuario, listo para enviar un mensaje a una dirección predefinida.
-- **Compatibilidad (Queries):** El `AndroidManifest.xml` ha sido configurado para declarar la intención de interactuar con aplicaciones de correo, asegurando la compatibilidad con las restricciones de visibilidad de paquetes de Android 11 (API 30) y superior.
+## Notas
 
-### f. Pantalla de Configuración (`ConfigActivity`)
-
-- **Preferencias Compartidas (`SharedPreferences`):** Permite al usuario guardar configuraciones que persisten entre sesiones de la aplicación.
-- **Funcionalidades Configurables:**
-    - **Nombre de Usuario:** El nombre introducido aquí se usa para personalizar el saludo en la pantalla principal.
-    - **Número de Teléfono por Defecto:** El número guardado se carga automáticamente en la pantalla de llamada.
-
-## 3. Decisiones de Diseño y Arquitectura
-
-- **Interfaz Gráfica:** Se ha optado por un diseño limpio y centrado en el usuario, utilizando `LinearLayout` y `ImageButton` para una navegación clara e intuitiva.
-- **Gestión de Permisos:** La lógica de solicitud de permisos se ha implementado siguiendo las mejores prácticas recomendadas por Google, verificando la versión del SDK antes de solicitar permisos.
-- **Navegación entre Activities:** Se utiliza una combinación de Intents explícitos (para navegar dentro de la propia app) e implícitos (para interactuar con otras apps del sistema), demostrando el dominio de ambos conceptos.
-- **Persistencia de Datos:** `SharedPreferences` se utiliza como una solución ligera y eficiente para guardar datos de configuración simples, como el nombre de usuario y el número de teléfono.
-
-## 4. Estructura del Proyecto
-
-El proyecto sigue la estructura estándar de una aplicación Android:
-
-- `app/src/main/java`: Contiene el código fuente en Kotlin para todas las Activities.
-- `app/src/main/res/layout`: Archivos XML que definen la interfaz de usuario de cada Activity.
-- `app/src/main/res/drawable`: Recursos gráficos, como los iconos vectoriales utilizados en los botones.
-- `app/src/main/AndroidManifest.xml`: Manifiesto de la aplicación, donde se declaran los componentes, permisos y queries.
-- `app/build.gradle.kts`: Script de configuración de Gradle para la compilación del proyecto y la gestión de dependencias.
+La aplicación ha sido compilada, desplegada y probada en un dispositivo físico para asegurar su correcto funcionamiento fuera del emulador.

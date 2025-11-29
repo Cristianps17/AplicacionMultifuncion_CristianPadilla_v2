@@ -1,95 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E0F2F1"
-    android:fillViewport="true">
+    android:background="?android:colorBackground"
+    android:fillViewport="true"
+    tools:context=".ConfiguracionActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="24dp"
+        android:gravity="center_horizontal">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Configuración de Usuario"
-            android:textSize="22sp"
+            android:text="Configuración de Cristian"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#004D40"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="32dp"/>
 
         <EditText
             android:id="@+id/etNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nombre de usuario"
-            android:background="@drawable/edit_text_background"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp" />
+            android:hint="Introduce tu nombre"
+            android:inputType="textPersonName|textCapWords"
+            android:layout_marginBottom="16dp"/>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Género"
-            android:textSize="16sp"
-            android:textColor="#00695C"
-            android:layout_marginBottom="8dp"/>
-
-        <RadioGroup
-            android:id="@+id/rgGenero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
-
-            <RadioButton
-                android:id="@+id/rbHombre"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hombre"
-                android:textColor="#004D40" />
-
-            <RadioButton
-                android:id="@+id/rbMujer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Mujer"
-                android:layout_marginStart="16dp"
-                android:textColor="#004D40" />
-        </RadioGroup>
-
-        <CheckBox
-            android:id="@+id/cbTerminos"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Acepto los términos y condiciones"
-            android:layout_marginBottom="16dp"
-            android:textColor="#004D40"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Intervalo de actualización"
+            android:text="Fecha de Nacimiento"
             android:textSize="16sp"
-            android:textColor="#00695C"
-            android:layout_marginBottom="8dp"/>
-
-        <Spinner
-            android:id="@+id/spinnerTiempo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Fecha de nacimiento"
-            android:textSize="16sp"
-            android:textColor="#00695C"
-            android:layout_gravity="center_horizontal"
             android:layout_marginBottom="8dp"/>
 
         <DatePicker
@@ -98,16 +43,64 @@
             android:layout_height="wrap_content"
             android:datePickerMode="spinner"
             android:calendarViewShown="false"
-            android:layout_gravity="center_horizontal"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tema de la Aplicación"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgTema"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbModoClaro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Modo Claro"
+                android:checked="true"
+                android:layout_marginEnd="16dp"/>
+
+            <RadioButton
+                android:id="@+id/rbModoOscuro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Modo Oscuro"/>
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tiempo de Carga Simulado"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <Spinner
+            android:id="@+id/spTiempo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
+
+        <CheckBox
+            android:id="@+id/cbTerminos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Acepto los términos y condiciones"
             android:layout_marginBottom="24dp"/>
 
         <Button
             android:id="@+id/btnEntrar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Entrar"
-            android:textColor="@android:color/white"
-            android:backgroundTint="#00796B"
-            android:padding="12dp"/>
+            android:text="ENTRAR"
+            android:textSize="16sp"/>
+
     </LinearLayout>
 </ScrollView>
