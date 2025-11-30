@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:colorBackground"
+    android:background="#E3F2FD"
     android:fillViewport="true"
     tools:context=".ConfiguracionActivity">
 
@@ -18,14 +18,25 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Configuración de Cristian"
-            android:textSize="24sp"
+            android:textColor="#0D47A1"
+            android:textSize="28sp"
             android:textStyle="bold"
+            android:layout_marginTop="16dp"
             android:layout_marginBottom="32dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre de Usuario"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
 
         <EditText
             android:id="@+id/etNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@android:drawable/editbox_background_normal"
+            android:padding="12dp"
             android:hint="Introduce tu nombre"
             android:inputType="textPersonName|textCapWords"
             android:layout_marginBottom="16dp"/>
@@ -34,7 +45,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Fecha de Nacimiento"
-            android:textSize="16sp"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <DatePicker
@@ -50,26 +61,27 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tema de la Aplicación"
-            android:textSize="16sp"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <RadioGroup
-            android:id="@+id/rgTema"
+            android:id="@+id/rgModo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="center"
             android:layout_marginBottom="16dp">
 
             <RadioButton
-                android:id="@+id/rbModoClaro"
+                android:id="@+id/rbClaro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Modo Claro"
                 android:checked="true"
-                android:layout_marginEnd="16dp"/>
+                android:layout_marginEnd="24dp"/>
 
             <RadioButton
-                android:id="@+id/rbModoOscuro"
+                android:id="@+id/rbOscuro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Modo Oscuro"/>
@@ -78,14 +90,14 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tiempo de Carga Simulado"
-            android:textSize="16sp"
+            android:text="Tiempo de Espera (Chistes)"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <Spinner
             android:id="@+id/spTiempo"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginBottom="16dp"/>
 
         <CheckBox
@@ -98,9 +110,12 @@
         <Button
             android:id="@+id/btnEntrar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ENTRAR"
-            android:textSize="16sp"/>
+            android:layout_height="60dp"
+            android:backgroundTint="#1976D2"
+            android:text="ENTRAR AL SISTEMA"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
 
     </LinearLayout>
 </ScrollView>

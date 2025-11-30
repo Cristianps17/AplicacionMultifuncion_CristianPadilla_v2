@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import java.util.Locale
 
@@ -11,6 +12,8 @@ class ChistesActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var tts: TextToSpeech
     private lateinit var tvChiste: TextView
+    private lateinit var btnContar: Button
+    private var tiempoEspera: Int = 1
 
     private val chistes = listOf(
         "¿Qué le dice un pez a otro? ¡Nada!",
@@ -29,22 +32,53 @@ class ChistesActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_chistes)
 
+        tiempoEspera = intent.getIntExtra("TIEMPO_ESPERA", 1)
+
         tvChiste = findViewById(R.id.tvChiste)
+        btnContar = findViewById(R.id.btnContarChiste)
         tts = TextToSpeech(this, this)
 
-        findViewById<Button>(R.id.btnContarChiste).setOnClickListener { contarChiste() }
+        btnContar.setOnClickListener {
+            contarChisteConEspera()
+        }
+
         findViewById<Button>(R.id.btnVolver).setOnClickListener { finish() }
     }
 
-    private fun contarChiste() {
-        val chiste = chistes.random()
-        tvChiste.text = chiste
-        tts.speak(chiste, TextToSpeech.QUEUE_FLUSH, null, "")
+    private fun contarChisteConEspera() {
+        btnContar.isEnabled = false
+        btnContar.text = "Pensando chiste..."
+        tvChiste.text = "..."
+
+        Thread {
+            try {
+                Thread.sleep(tiempoEspera * 1000L)
+            } catch (e: InterruptedException) {
+                e.printStackTrace()
+            }
+
+            runOnUiThread {
+                val chiste = chistes.random()
+                tvChiste.text = chiste
+
+                if (::tts.isInitialized) {
+                    tts.speak(chiste, TextToSpeech.QUEUE_FLUSH, null, "")
+                }
+
+                btnContar.isEnabled = true
+                btnContar.text = "CONTAR CHISTE"
+            }
+        }.start()
     }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            tts.language = Locale.forLanguageTag("es-ES")
+            val result = tts.setLanguage(Locale.forLanguageTag("es-ES"))
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                Toast.makeText(this, "Idioma no soportado", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(this, "Fallo al inicializar TTS", Toast.LENGTH_SHORT).show()
         }
     }
 

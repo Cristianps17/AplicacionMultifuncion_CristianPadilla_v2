@@ -4,11 +4,12 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.GridLayout
-import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.card.MaterialCardView
 
 class MainActivity : AppCompatActivity() {
 
@@ -16,52 +17,44 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val tiempoEspera = intent.getIntExtra("TIEMPO_ESPERA", 1)
         val nombreUsuario = intent.getStringExtra("NOMBRE_USUARIO") ?: "Usuario"
-        val tiempoCarga = intent.getIntExtra("TIEMPO_CARGA", 2)
 
-        val tvBienvenida: TextView = findViewById(R.id.tvBienvenida)
+        val tvTitle: TextView? = findViewById(R.id.tvTitle)
+        tvTitle?.text = "Bienvenido, $nombreUsuario"
+
         val progressBar: ProgressBar = findViewById(R.id.progressBar)
         val menuContainer: GridLayout = findViewById(R.id.menuContainer)
 
-        tvBienvenida.text = "Bienvenido, $nombreUsuario"
+        progressBar.visibility = View.GONE
+        menuContainer.visibility = View.VISIBLE
 
-        // Simulación de carga
-        progressBar.visibility = View.VISIBLE
-        menuContainer.visibility = View.GONE
+        findViewById<MaterialCardView>(R.id.cardLlamada).setOnClickListener {
+            startActivity(Intent(Intent.ACTION_DIAL))
+        }
+        findViewById<MaterialCardView>(R.id.cardNavegador).setOnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://www.google.com")))
+        }
+        findViewById<MaterialCardView>(R.id.cardEmail).setOnClickListener {
+            startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")))
+        }
+        findViewById<MaterialCardView>(R.id.cardDados).setOnClickListener {
+            startActivity(Intent(this, DadosActivity::class.java))
+        }
+        findViewById<MaterialCardView>(R.id.cardTemporizador).setOnClickListener {
+            startActivity(Intent(this, TemporizadorActivity::class.java))
+        }
 
-        Thread {
-            try {
-                Thread.sleep(tiempoCarga * 1000L)
-            } catch (e: InterruptedException) {
-                e.printStackTrace()
-            }
-            runOnUiThread {
-                progressBar.visibility = View.GONE
-                menuContainer.visibility = View.VISIBLE
-            }
-        }.start()
+        findViewById<MaterialCardView>(R.id.cardChistes).setOnClickListener {
+            val intent = Intent(this, ChistesActivity::class.java)
+            intent.putExtra("TIEMPO_ESPERA", tiempoEspera)
+            startActivity(intent)
+        }
 
-        // Configuración de botones
-        findViewById<ImageButton>(R.id.btnLlamada).setOnClickListener { 
-            startActivity(Intent(Intent.ACTION_DIAL)) 
-        }
-        findViewById<ImageButton>(R.id.btnNavegador).setOnClickListener { 
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://www.google.com"))) 
-        }
-        findViewById<ImageButton>(R.id.btnEmail).setOnClickListener { 
-            startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))) 
-        }
-        findViewById<ImageButton>(R.id.btnCronometro).setOnClickListener { 
-            startActivity(Intent(this, CronometroActivity::class.java)) 
-        }
-        findViewById<ImageButton>(R.id.btnDados).setOnClickListener { 
-            startActivity(Intent(this, DadosActivity::class.java)) 
-        }
-        findViewById<ImageButton>(R.id.btnChistes).setOnClickListener { 
-            startActivity(Intent(this, ChistesActivity::class.java)) 
-        }
-        findViewById<ImageButton>(R.id.btnConfiguracion).setOnClickListener { 
-            finish() // Vuelve a la pantalla anterior
+        findViewById<Button>(R.id.btnConfiguracion).setOnClickListener {
+            val intent = Intent(this, ConfiguracionActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 }
